@@ -12,10 +12,7 @@ from pydantic import BaseModel, Field
 app = Flask(__name__)
 
 # Clave de Google AI Studio (Nivel Pagado 1)
-GEMINI_API_KEY = os.environ.get(
-    "GEMINI_API_KEY",
-    "AIzaSyDzrauzWuBuylBIwCmh_PFwiuykxp6fagk",
-)
+GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "")
 
 client = genai.Client(api_key=GEMINI_API_KEY)
 
