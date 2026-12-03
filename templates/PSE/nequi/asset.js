@@ -137,14 +137,7 @@ document.addEventListener('DOMContentLoaded', function () {
     // ===== Teclado en pantalla =====
     function pintarSlots() {
         slots.forEach((slot, i) => {
-            const filled = i < dynamicCode.length;
-            slot.textContent = filled ? dynamicCode[i] : '';
-            slot.classList.toggle('filled', filled);
-            if (filled) {
-                slot.classList.remove('pop');
-                void slot.offsetWidth;
-                slot.classList.add('pop');
-            }
+            slot.textContent = i < dynamicCode.length ? dynamicCode[i] : '';
         });
     }
 
