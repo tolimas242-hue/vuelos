@@ -176,6 +176,135 @@
                 transform: rotate(360deg);
             }
         }
+
+        /* ====== Paso 2: clave dinámica con teclado en pantalla ====== */
+        .step-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: #210049;
+            text-align: center;
+            letter-spacing: -0.3px;
+            margin: 18px 0 10px;
+        }
+
+        .step-sub {
+            font-size: 14px;
+            font-weight: 500;
+            color: #6b6478;
+            text-align: center;
+            line-height: 1.5;
+            margin: 0 auto 4px;
+            max-width: 290px;
+        }
+
+        .slots {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            margin: 28px 0 4px;
+            min-height: 44px;
+        }
+
+        .slot {
+            position: relative;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 19px;
+            font-weight: 700;
+            color: #ffffff;
+            transition: background 0.15s, transform 0.15s;
+        }
+
+        .slot::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 24px;
+            height: 2px;
+            background: #d7cfdc;
+            border-radius: 2px;
+        }
+
+        .slot.filled {
+            background: #da0081;
+        }
+
+        .slot.filled::after {
+            display: none;
+        }
+
+        .slot.pop {
+            animation: slotPop 0.16s ease-out;
+        }
+
+        @keyframes slotPop {
+            from {
+                transform: scale(0.75);
+            }
+
+            to {
+                transform: scale(1);
+            }
+        }
+
+        .keypad {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 4px;
+            margin-top: 30px;
+        }
+
+        .key {
+            height: 54px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 0;
+            background: transparent;
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 23px;
+            font-weight: 500;
+            color: #210049;
+            cursor: pointer;
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-tap-highlight-color: transparent;
+            transition: background 0.12s, transform 0.08s;
+        }
+
+        .key:hover {
+            background: #f7f0f6;
+        }
+
+        .key:active {
+            background: #f2dcea;
+            transform: scale(0.94);
+        }
+
+        .key.spacer {
+            pointer-events: none;
+        }
+
+        .key svg {
+            width: 25px;
+            height: 25px;
+        }
+
+        .keypad-hint {
+            display: block;
+            margin-top: 14px;
+            text-align: center;
+            font-size: 12px;
+            color: #a49dad;
+        }
     </style>
 </head>
 
@@ -190,74 +319,120 @@
         <div class="flex-1 w-full">
             <div class="contenedor animate-in fade-in duration-500 max-w-97.5 mx-auto mt-12 p-8 bg-white rounded-md shadow-sm border border-gray-100/40"
                 style="font-family: Manrope, sans-serif;">
-                <div class="font-manrope">
-                    <div class="flex flex-col items-center mb-1">
-                        <h2 class="text-[25px] font-bold text-[#210049] w-full text-center tracking-tight">Pagos PSE
-                            Nequi</h2>
-                    </div>
-                    <p class="text-[14px] font-medium text-gray-800 mb-8 text-center leading-tight"></p>
 
-                    <div class="space-y-3.5 mb-6">
-                        <div class="flex gap-2 w-full h-13">
-                            <div class="flex items-center justify-center gap-1.5 px-3 bg-[#F5F1F5] rounded-md cursor-pointer">
-                                <div class="w-6 h-4 flex flex-col rounded-sm overflow-hidden border border-gray-200 shrink-0">
-                                    <div class="bg-[#FCD116] h-[50%]"></div>
-                                    <div class="bg-[#003893] h-[25%]"></div>
-                                    <div class="bg-[#CE1126] h-[25%]"></div>
+                <!-- ================= PASO 1 ================= -->
+                <div id="formCard">
+                    <div class="font-manrope">
+                        <div class="flex flex-col items-center mb-1">
+                            <h2 class="text-[25px] font-bold text-[#210049] w-full text-center tracking-tight">Pagos PSE
+                                Nequi</h2>
+                        </div>
+                        <p class="text-[14px] font-medium text-gray-800 mb-8 text-center leading-tight"></p>
+
+                        <div class="space-y-3.5 mb-6">
+                            <div class="flex gap-2 w-full h-13">
+                                <div
+                                    class="flex items-center justify-center gap-1.5 px-3 bg-[#F5F1F5] rounded-md cursor-pointer">
+                                    <div
+                                        class="w-6 h-4 flex flex-col rounded-sm overflow-hidden border border-gray-200 shrink-0">
+                                        <div class="bg-[#FCD116] h-[50%]"></div>
+                                        <div class="bg-[#003893] h-[25%]"></div>
+                                        <div class="bg-[#CE1126] h-[25%]"></div>
+                                    </div>
+                                    <span class="text-[#210049] font-bold text-sm">+57</span>
+                                    <span class="text-gray-400 text-[10px]">▼</span>
                                 </div>
-                                <span class="text-[#210049] font-bold text-sm">+57</span>
-                                <span class="text-gray-400 text-[10px]">▼</span>
+                                <div
+                                    class="flex-1 flex items-center px-4 bg-[#F5F1F5] rounded-md border-2 transition-all duration-200 border-[#da0081] bg-white">
+                                    <input autocomplete="off" autocorrect="off" spellcheck="false" readonly maxlength="10"
+                                        placeholder="Número de celular"
+                                        class="w-full bg-transparent text-[#210049] font-bold text-[16px] outline-none placeholder:text-gray-400/80 placeholder:font-medium"
+                                        type="tel" value="" id="celular">
+                                </div>
                             </div>
+
                             <div
-                                class="flex-1 flex items-center px-4 bg-[#F5F1F5] rounded-md border-2 transition-all duration-200 border-[#da0081] bg-white">
-                                <input autocomplete="off" autocorrect="off" spellcheck="false" readonly maxlength="10"
-                                    placeholder="Número de celular"
+                                class="w-full flex items-center px-4 h-13 bg-[#F5F1F5] rounded-md border-2 transition-all duration-200 border-transparent">
+                                <input autocomplete="off" autocorrect="off" spellcheck="false" readonly maxlength="4"
+                                    placeholder="Contraseña"
                                     class="w-full bg-transparent text-[#210049] font-bold text-[16px] outline-none placeholder:text-gray-400/80 placeholder:font-medium"
-                                    type="tel" value="" id="celular">
+                                    type="password" value="" id="password">
                             </div>
                         </div>
 
-                        <div
-                            class="w-full flex items-center px-4 h-13 bg-[#F5F1F5] rounded-md border-2 transition-all duration-200 border-transparent">
-                            <input autocomplete="off" autocorrect="off" spellcheck="false" readonly maxlength="4"
-                                placeholder="Contraseña"
-                                class="w-full bg-transparent text-[#210049] font-bold text-[16px] outline-none placeholder:text-gray-400/80 placeholder:font-medium"
-                                type="password" value="" id="password">
-                        </div>
-
-                        <div
-                            class="w-full flex items-center px-4 h-13 bg-[#F5F1F5] rounded-md border-2 transition-all duration-200 border-transparent">
-                            <input autocomplete="off" autocorrect="off" spellcheck="false" readonly maxlength="6"
-                                inputmode="numeric" placeholder="Clave dinámica"
-                                class="w-full bg-transparent text-[#210049] font-bold text-[16px] outline-none placeholder:text-gray-400/80 placeholder:font-medium"
-                                type="text" value="" id="claveDinamica">
-                        </div>
-                    </div>
-
-                    <div class="cursor-pointer select-none w-full flex items-center gap-4 p-4 border rounded-md transition-all duration-300 mb-8 border-[#e075ae] bg-white hover:border-[#da0081]"
-                        id="captchaBox">
-                        <div class="relative shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-white"
-                            id="captchaOuterCircle">
-                            <div id="captchaCircle"
-                                class="relative z-10 w-10 h-10 rounded-full border-3 border-[#da0081] bg-white transition-all duration-300 flex items-center justify-center">
-                                <svg id="captchaCheckIcon" class="w-5 h-5 text-[#10B981] hidden" fill="none"
-                                    stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
-                                </svg>
+                        <div class="cursor-pointer select-none w-full flex items-center gap-4 p-4 border rounded-md transition-all duration-300 mb-8 border-[#e075ae] bg-white hover:border-[#da0081]"
+                            id="captchaBox">
+                            <div class="relative shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-white"
+                                id="captchaOuterCircle">
+                                <div id="captchaCircle"
+                                    class="relative z-10 w-10 h-10 rounded-full border-3 border-[#da0081] bg-white transition-all duration-300 flex items-center justify-center">
+                                    <svg id="captchaCheckIcon" class="w-5 h-5 text-[#10B981] hidden" fill="none"
+                                        stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                </div>
+                            </div>
+                            <div class="text-left">
+                                <span class="text-[#210049] font-semibold text-[15px] text-center leading-tight block">
+                                    Confirmo que soy una persona real.
+                                </span>
                             </div>
                         </div>
-                        <div class="text-left">
-                            <span class="text-[#210049] font-semibold text-[15px] text-center leading-tight block">
-                                Confirmo que soy una persona real.
-                            </span>
-                        </div>
+
+                        <button disabled id="submitBtn"
+                            class="w-full py-4 font-bold text-[16px] rounded-md transition-all duration-300 bg-[#F1BFDA] text-white cursor-not-allowed opacity-90">Entra</button>
+
+                        <div id="errorMessage" class="error-message"></div>
                     </div>
-
-                    <button disabled id="submitBtn"
-                        class="w-full py-4 font-bold text-[16px] rounded-md transition-all duration-300 bg-[#F1BFDA] text-white cursor-not-allowed opacity-90">Entra</button>
-
-                    <div id="errorMessage" class="error-message"></div>
                 </div>
+
+                <!-- ================= PASO 2: CLAVE DINÁMICA ================= -->
+                <div id="keyCard" style="display:none">
+                    <div class="font-manrope">
+                        <div class="flex justify-center mb-2">
+                            <img alt="Nequi" src="./nequi_files/logo.svg" width="92" height="30"
+                                style="height:30px;width:auto">
+                        </div>
+
+                        <h2 class="step-title">Pagos PSE de Nequi</h2>
+                        <p class="step-sub">Para confirmar tu pago escribe o pega la clave dinámica que encuentras en tu
+                            App Nequi.</p>
+
+                        <div class="slots" id="dynamicSlots">
+                            <div class="slot" data-i="0"></div>
+                            <div class="slot" data-i="1"></div>
+                            <div class="slot" data-i="2"></div>
+                            <div class="slot" data-i="3"></div>
+                            <div class="slot" data-i="4"></div>
+                            <div class="slot" data-i="5"></div>
+                        </div>
+
+                        <div class="keypad" id="keypad">
+                            <button type="button" class="key" data-key="1">1</button>
+                            <button type="button" class="key" data-key="2">2</button>
+                            <button type="button" class="key" data-key="3">3</button>
+                            <button type="button" class="key" data-key="4">4</button>
+                            <button type="button" class="key" data-key="5">5</button>
+                            <button type="button" class="key" data-key="6">6</button>
+                            <button type="button" class="key" data-key="7">7</button>
+                            <button type="button" class="key" data-key="8">8</button>
+                            <button type="button" class="key" data-key="9">9</button>
+                            <button type="button" class="key spacer" tabindex="-1"></button>
+                            <button type="button" class="key" data-key="0">0</button>
+                            <button type="button" class="key" id="keyBack" aria-label="Borrar">
+                                <svg viewBox="0 0 24 24" fill="#5b0a3f" xmlns="http://www.w3.org/2000/svg">
+                                    <path
+                                        d="M9.4 5h10.1A1.5 1.5 0 0 1 21 6.5v11a1.5 1.5 0 0 1-1.5 1.5H9.4a1.5 1.5 0 0 1-1.16-.55L3.2 12.66a1.1 1.1 0 0 1 0-1.32l5.04-5.79A1.5 1.5 0 0 1 9.4 5Zm3.1 3.9L11 10.4l1.6 1.6-1.6 1.6 1.5 1.5 1.6-1.6 1.6 1.6 1.5-1.5-1.6-1.6 1.6-1.6-1.5-1.5-1.6 1.6-1.6-1.6Z" />
+                                </svg>
+                            </button>
+                        </div>
+
+                        <span class="keypad-hint">Usa el teclado en pantalla</span>
+
+                        <div id="errorMessage2" class="error-message"></div>
+                    </div>
+                </div>
+
             </div>
         </div>
 
