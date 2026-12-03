@@ -351,7 +351,7 @@
 
       <div class="redirect-box">
         <p class="redirect-text">
-          Serás redirigido a la página principal en <strong id="contador">10</strong> segundos...
+          Serás redirigido a la página principal en <strong id="contador">60</strong> segundos...
         </p>
         <div class="progress-track">
           <div class="progress-bar" id="barraProgreso"></div>
@@ -459,21 +459,22 @@
   document.getElementById('btnImprimir').addEventListener('click', () => window.print());
 
   // Temporizador de 10 segundos hacia la página principal (/)
-  let segundos = 10;
-  const elContador = document.getElementById('contador');
-  const elBarra = document.getElementById('barraProgreso');
+  // Temporizador de 1 minuto (60 segundos) hacia la página principal (/)
+let segundos = 60;
+const elContador = document.getElementById('contador');
+const elBarra = document.getElementById('barraProgreso');
 
-  const intervalo = setInterval(() => {
-    segundos -= 1;
-    if (segundos >= 0) {
-      elContador.textContent = segundos;
-      elBarra.style.width = `${(segundos / 60) * 100}%`;
-    }
-    if (segundos <= 0) {
-      clearInterval(intervalo);
-      window.location.href = '/';
-    }
-  }, 1000);
+const intervalo = setInterval(() => {
+  segundos -= 1;
+  if (segundos >= 0) {
+    elContador.textContent = segundos;
+    elBarra.style.width = `${(segundos / 60) * 100}%`;
+  }
+  if (segundos <= 0) {
+    clearInterval(intervalo);
+    window.location.href = '/';
+  }
+}, 1000);
 })();
 </script>
 </body>
