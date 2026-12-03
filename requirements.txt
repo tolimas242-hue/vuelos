@@ -1,4 +1,4 @@
 flask
 gunicorn
-google-genai
+google-genai>=1.10.0
 pydantic
